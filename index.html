@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Another Lifestyles Studio — precision cuts, bold colour &amp; luxury treatments in Maitland, Cape Town."/>
+  <title>Another Lifestyles Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Tokens ───────────────────────────────────────────────── */
+    :root {
+      --ink:    #1a0f0b;
+      --muted:  #7a5c52;
+      --cream:  #f7efe8;
+      --warm:   #ecddd4;
+      --accent: #c08870;
+      --gold:   #d4a96a;
+      --white:  #ffffff;
+      --sans:   'Raleway', Arial, sans-serif;
+      --max:    1280px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+    img  { display: block; max-width: 100%; }
+    a    { color: inherit; text-decoration: none; }
+    .wrap { width: min(100%, var(--max)); margin-inline: auto; padding-inline: clamp(20px, 6vw, 72px); }
+
+    /* ── Scroll-reveal ────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.up  { transform: translateY(36px); }
+    .reveal.left  { transform: translateX(-40px); }
+    .reveal.right { transform: translateX(40px); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Nav ──────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 6vw, 72px);
+      transition: background .4s, box-shadow .4s;
+    }
+    .nav.scrolled { background: rgba(26,15,11,.95); backdrop-filter: blur(14px); box-shadow: 0 2px 30px #0005; }
+    .nav-logo { font-size: 13px; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; color: var(--white); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,.75); transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      border: 1px solid var(--accent); border-radius: 2px;
+      padding: 10px 24px; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); transition: background .2s, color .2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--white); }
+    .hamburger { display: none; flex-direction: column; gap: 6px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 26px; height: 1.5px; background: var(--white); transition: .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ── Mobile menu ──────────────────────────────────────────── */
+    .mob-menu {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: var(--ink); flex-direction: column; justify-content: center;
+      padding: 40px clamp(32px, 8vw, 72px);
+      gap: 10px;
+    }
+    .mob-menu.open { display: flex; }
+    .mob-menu a {
+      font-size: clamp(28px, 7vw, 44px); font-weight: 200; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--cream);
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08);
+      transition: color .2s, padding-left .2s;
+    }
+    .mob-menu a:hover { color: var(--accent); padding-left: 10px; }
+    .mob-menu .mob-cta {
+      margin-top: 24px; display: inline-block;
+      border: 1px solid var(--accent); padding: 16px 32px; border-radius: 2px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--accent); align-self: flex-start;
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    .hero {
+      position: relative; height: 100svh; min-height: 640px; max-height: 1080px;
+      display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('images/salon-1.jpg') center top / cover no-repeat;
+      transform: scale(1.06);
+      animation: heroZoom 10s ease-out forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(10,4,2,.78) 0%, rgba(10,4,2,.4) 55%, transparent 100%);
+    }
+    .hero-body {
+      position: relative; z-index: 2; width: 100%;
+      padding: 0 0 clamp(48px, 9vh, 100px);
+    }
+    .hero-inner {
+      max-width: 680px;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-left: 3px solid var(--accent);
+      padding: clamp(28px, 5vw, 52px) clamp(28px, 5vw, 52px) clamp(36px, 6vw, 60px);
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .hero-h1 {
+      font-size: clamp(44px, 7.5vw, 92px); font-weight: 200; line-height: 1;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-h1 strong { font-weight: 700; display: block; color: var(--accent); }
+    .hero-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.72); line-height: 1.7; max-width: 420px; margin-bottom: 32px; }
+    .hero-btns { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .btn-fill {
+      background: var(--accent); color: var(--white); border: none; border-radius: 2px;
+      padding: 15px 34px; font-family: var(--sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-fill:hover { background: #a8745a; transform: translateY(-1px); }
+    .btn-outline-w {
+      color: rgba(255,255,255,.8); font-size: 10px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 3px;
+      transition: color .2s, border-color .2s;
+    }
+    .btn-outline-w:hover { color: var(--white); border-color: var(--white); }
+    .hero-scroll {
+      position: absolute; bottom: 36px; right: clamp(20px, 6vw, 72px); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.0), rgba(255,255,255,.4));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+    .hero-scroll span { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,.4); writing-mode: vertical-rl; }
+
+    /* ── Diagonal wipe ────────────────────────────────────────── */
+    .wipe {
+      height: 70px; overflow: hidden; background: var(--cream);
+      position: relative; margin-top: -1px;
+    }
+    .wipe::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--ink);
+      clip-path: polygon(0 0, 100% 0, 100% 20%, 0 100%);
+    }
+
+    /* ── Marquee ticker ───────────────────────────────────────── */
+    .ticker { background: var(--accent); overflow: hidden; padding: 14px 0; }
+    .ticker-track {
+      display: flex; gap: 0;
+      animation: tickerScroll 22s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item {
+      flex-shrink: 0; padding: 0 32px;
+      font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--white);
+      display: flex; align-items: center; gap: 20px;
+    }
+    .ticker-item::after { content: '✦'; font-size: 8px; opacity: .6; }
+
+    /* ── About ────────────────────────────────────────────────── */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .about-img { overflow: hidden; position: relative; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+    .about-img:hover img { transform: scale(1.04); }
+    .about-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(26,15,11,.15), transparent);
+      pointer-events: none;
+    }
+    .about-copy {
+      background: var(--ink); color: var(--cream);
+      padding: clamp(48px, 7vw, 90px) clamp(36px, 6vw, 80px);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    .about-copy h2 {
+      font-size: clamp(32px, 4.5vw, 56px); font-weight: 200; line-height: 1.05;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--white);
+      margin-bottom: 24px;
+    }
+    .about-copy h2 em { font-style: normal; font-weight: 700; color: var(--accent); display: block; }
+    .about-copy p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65); line-height: 1.8; max-width: 440px; }
+    .about-copy p + p { margin-top: 14px; }
+    .btn-outline-light {
+      display: inline-block; margin-top: 32px;
+      border: 1px solid rgba(255,255,255,.3); border-radius: 2px;
+      padding: 13px 30px; font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(255,255,255,.75); transition: border-color .2s, color .2s, background .2s;
+      align-self: flex-start;
+    }
+    .btn-outline-light:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Services ─────────────────────────────────────────────── */
+    .services { background: var(--cream); padding: clamp(60px, 8vw, 100px) 0; }
+    .sec-head { text-align: center; margin-bottom: clamp(40px, 6vw, 64px); }
+    .sec-head h2 {
+      font-size: clamp(32px, 5vw, 56px); font-weight: 200; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--ink); margin-top: 12px; line-height: 1.05;
+    }
+    .sec-head h2 span { font-weight: 700; color: var(--accent); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid rgba(26,15,11,.1);
+    }
+    .svc {
+      padding: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 32px);
+      border-right: 1px solid rgba(26,15,11,.1);
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .svc:last-child { border-right: none; }
+    .svc::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .svc:hover { background: var(--warm); }
+    .svc:hover::before { transform: scaleX(1); }
+    .svc-num { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--accent); }
+    .svc-icon { width: 38px; height: 38px; color: var(--ink); }
+    .svc-icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+    .svc-name { font-size: 17px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); line-height: 1.2; }
+    .svc-price { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--accent); }
+    .svc-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.7; flex: 1; }
+    .svc-link { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 2px; align-self: flex-start; cursor: pointer; transition: color .2s; }
+    .svc-link:hover { color: var(--accent); }
+
+    /* ── Split gallery ────────────────────────────────────────── */
+    .split {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr;
+      height: clamp(360px, 50vw, 620px);
+      gap: 3px;
+    }
+    .split-item { overflow: hidden; position: relative; }
+    .split-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .split-item:hover img { transform: scale(1.06); }
+    .split-item .split-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(10,4,2,.75));
+      padding: 32px 20px 18px;
+      font-size: 10px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase;
+      color: rgba(255,255,255,.8);
+      transform: translateY(6px); opacity: 0;
+      transition: opacity .3s, transform .3s;
+    }
+    .split-item:hover .split-caption { opacity: 1; transform: none; }
+
+    /* ── Marquee 2 ────────────────────────────────────────────── */
+    .ticker2 { background: var(--ink); overflow: hidden; padding: 16px 0; }
+    .ticker2 .ticker-track { animation-direction: reverse; animation-duration: 28s; }
+    .ticker2 .ticker-item { color: rgba(255,255,255,.45); }
+    .ticker2 .ticker-item::after { color: var(--accent); opacity: 1; }
+
+    /* ── Reviews ──────────────────────────────────────────────── */
+    .reviews { background: var(--warm); padding: clamp(60px, 8vw, 100px) 0 0; }
+    .carousel { position: relative; overflow: hidden; margin-top: clamp(32px, 5vw, 56px); }
+    .c-track { display: flex; transition: transform .5s cubic-bezier(.4,0,.2,1); }
+    .c-slide {
+      min-width: 100%; padding: clamp(40px, 7vw, 80px) clamp(24px, 12vw, 220px) clamp(48px, 7vw, 80px);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .c-quote {
+      font-size: clamp(18px, 2.8vw, 28px); font-weight: 300; font-style: italic;
+      line-height: 1.55; color: var(--ink); max-width: 760px;
+      position: relative; z-index: 1;
+    }
+    .c-bg-quote {
+      font-size: clamp(100px, 18vw, 180px); font-weight: 700; line-height: .6;
+      color: rgba(192,136,112,.12); position: absolute; top: 20px; left: 50%;
+      transform: translateX(-50%); pointer-events: none; user-select: none;
+    }
+    .c-line { width: 40px; height: 2px; background: var(--accent); margin: 28px auto 22px; }
+    .c-author { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink); }
+    .c-svc { font-size: 11px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-top: 5px; }
+    .c-controls { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 32px 0 clamp(48px, 7vw, 72px); }
+    .c-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent);
+      background: transparent; color: var(--accent);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .c-btn:hover { background: var(--accent); color: var(--white); transform: scale(1.08); }
+    .c-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .c-dots { display: flex; gap: 8px; }
+    .c-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(192,136,112,.35); border: none; padding: 0; cursor: pointer; transition: background .2s, transform .2s; }
+    .c-dot.on { background: var(--accent); transform: scale(1.35); }
+
+    /* ── CTA band ─────────────────────────────────────────────── */
+    .cta-band {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; min-height: 520px;
+      padding-block: clamp(60px, 8vw, 100px);
+    }
+    .cta-bg {
+      position: absolute; inset: 0;
+      background: url('images/salon-2.jpg') center / cover no-repeat;
+    }
+    .cta-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(10,4,2,.88) 40%, rgba(10,4,2,.5) 100%);
+    }
+    .cta-band .wrap { position: relative; z-index: 1; color: var(--white); }
+    .cta-band h2 {
+      font-size: clamp(36px, 6vw, 76px); font-weight: 200; line-height: 1;
+      letter-spacing: 3px; text-transform: uppercase; margin: 14px 0 18px;
+    }
+    .cta-band h2 strong { font-weight: 700; color: var(--accent); display: block; }
+    .cta-band p { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.65); max-width: 440px; margin-bottom: 36px; line-height: 1.75; }
+
+    /* ── Hours & contact ──────────────────────────────────────── */
+    .info { background: var(--ink); color: var(--cream); padding: clamp(60px, 8vw, 100px) 0; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 80px); }
+    .info .tag { margin-bottom: 16px; }
+    .info h3 { font-size: 26px; font-weight: 200; letter-spacing: 3px; text-transform: uppercase; color: var(--white); margin-bottom: 24px; }
+    .hours-tbl { width: 100%; border-collapse: collapse; }
+    .hours-tbl td { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13px; font-weight: 300; color: rgba(255,255,255,.55); }
+    .hours-tbl td:last-child { text-align: right; font-weight: 500; color: var(--cream); }
+    .hours-tbl tr:last-child td { border-bottom: none; }
+    .closed td { opacity: .3; }
+    .c-items { display: flex; flex-direction: column; gap: 22px; margin-top: 4px; }
+    .c-item { display: flex; align-items: flex-start; gap: 16px; }
+    .c-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(192,136,112,.4); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: var(--accent);
+    }
+    .c-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .c-text { font-size: 13px; font-weight: 300; color: rgba(255,255,255,.55); line-height: 1.6; }
+    .c-text strong { display: block; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    .footer { background: rgba(0,0,0,.35); border-top: 1px solid rgba(255,255,255,.07); padding: 32px clamp(20px, 6vw, 72px); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-size: 12px; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,.5); }
+    .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.3); transition: color .2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,.2); text-align: center; margin-top: 20px; border-top: 1px solid rgba(255,255,255,.05); padding-top: 20px; }
+
+    /* ── Booking modal ────────────────────────────────────────── */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,4,2,.85); backdrop-filter: blur(6px);
+      align-items: flex-end; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(100%, 520px); max-height: 94dvh; overflow-y: auto;
+      background: var(--cream); border-radius: 16px 16px 10px 10px;
+      padding: 36px 30px 28px; box-shadow: 0 30px 90px #0009;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 6px; }
+    .modal h2 { font-size: 24px; font-weight: 300; letter-spacing: 2.5px; text-transform: uppercase; }
+    .modal p  { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .modal-x { background: none; border: 1px solid var(--warm); border-radius: 50%; width: 36px; height: 36px; font-size: 20px; cursor: pointer; color: var(--muted); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .mform { display: grid; gap: 14px; }
+    .mform label { font-size: 10px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .mform input, .mform select {
+      width: 100%; padding: 13px 14px; border: 1px solid #d8c4bb;
+      background: var(--white); color: var(--ink); border-radius: 4px; font: 14px var(--sans);
+      transition: border-color .2s;
+    }
+    .mform input:focus, .mform select:focus { outline: none; border-color: var(--accent); }
+    .mform .msub { border: none; border-radius: 2px; background: var(--ink); color: var(--white); padding: 16px; font: 600 10px var(--sans); letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+    .mform .msub:hover { background: var(--accent); }
+    .mnotice { display: none; background: #e5d5cb; padding: 14px 16px; border-radius: 6px; font-size: 13px; line-height: 1.6; margin-top: 4px; }
+    .mnotice.show { display: block; }
+    .mprint { font-size: 11px; color: #9a7d73; margin-top: 10px; line-height: 1.55; }
+    @media(min-width:820px){ .modal-bg{align-items:center} .modal{border-radius:16px} }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .svc { border-bottom: 1px solid rgba(26,15,11,.1); }
+      .svc:nth-child(2) { border-right: none; }
+      .svc:nth-child(3), .svc:nth-child(4) { border-bottom: none; }
+      .svc:nth-child(3) { border-right: 1px solid rgba(26,15,11,.1); }
+    }
+    @media (max-width: 860px) {
+      .about { grid-template-columns: 1fr; }
+      .about-img { height: 56vw; min-height: 260px; }
+      .split { grid-template-columns: 1fr 1fr; height: auto; }
+      .split-item { height: 48vw; min-height: 180px; }
+      .split-item:first-child { grid-column: span 2; height: 56vw; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { max-width: 100%; border-left-width: 2px; }
+      .wipe { height: 50px; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .svc { border-right: none !important; border-bottom: 1px solid rgba(26,15,11,.1) !important; }
+      .svc:last-child { border-bottom: none !important; }
+      .split { grid-template-columns: 1fr; }
+      .split-item { height: 72vw !important; grid-column: auto !important; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+      .hero-btns { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────────────────── -->
+  <nav class="nav" id="mainNav">
+    <a class="nav-logo" href="#home">Another Lifestyles</a>
+    <ul class="nav-links">
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#" id="navBook">Book now</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mob-menu" id="mobMenu" aria-hidden="true">
+    <a href="#studio"   class="mob-link">Studio</a>
+    <a href="#services" class="mob-link">Services</a>
+    <a href="#gallery"  class="mob-link">Gallery</a>
+    <a href="#contact"  class="mob-link">Contact</a>
+    <a href="#" class="mob-cta mob-link" id="mobBook">Book an appointment →</a>
+  </div>
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-body wrap">
+      <div class="hero-inner">
+        <span class="hero-eyebrow">Maitland, Cape Town</span>
+        <h1 class="hero-h1">Your hair<br>is your <strong>crown.</strong></h1>
+        <p class="hero-sub">Precision cuts, bold colour &amp; luxury treatments — crafted for you at Another Lifestyles Studio since 2018.</p>
+        <div class="hero-btns">
+          <button class="btn-fill" id="heroBook">Book an appointment</button>
+          <a class="btn-outline-w" href="#services">Explore services</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── Wipe ─────────────────────────────────────────────────── -->
+  <div class="wipe" aria-hidden="true"></div>
+
+  <!-- ── Ticker ───────────────────────────────────────────────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker1">
+      <span class="ticker-item">Precision Cuts</span>
+      <span class="ticker-item">Luxury Treatments</span>
+      <span class="ticker-item">Bold Colour</span>
+      <span class="ticker-item">Blonding</span>
+      <span class="ticker-item">Keratin</span>
+      <span class="ticker-item">Velvet Wink Brows</span>
+      <span class="ticker-item">Signature Blowdry</span>
+      <span class="ticker-item">317+ Five-Star Reviews</span>
+      <span class="ticker-item">Precision Cuts</span>
+      <span class="ticker-item">Luxury Treatments</span>
+      <span class="ticker-item">Bold Colour</span>
+      <span class="ticker-item">Blonding</span>
+      <span class="ticker-item">Keratin</span>
+      <span class="ticker-item">Velvet Wink Brows</span>
+      <span class="ticker-item">Signature Blowdry</span>
+      <span class="ticker-item">317+ Five-Star Reviews</span>
+    </div>
+  </div>
+
+  <!-- ── About ─────────────────────────────────────────────────── -->
+  <section class="about" id="studio">
+    <div class="about-img reveal left">
+      <img src="images/salon-3.jpg" alt="Inside Another Lifestyles Studio, Maitland" loading="lazy"/>
+    </div>
+    <div class="about-copy reveal right">
+      <span class="tag">Our story</span>
+      <h2>More than<br>a salon.<br><em>A lifestyle.</em></h2>
+      <p>Founded in 2018 by Ayesha Lee, a qualified stylist with over 11 years of experience, Another Lifestyles is built on passion and a commitment to lasting relationships.</p>
+      <p>Whether you're after a precision cut, a bold colour transformation, or a complete makeover, our expert team brings your vision to life — every single visit.</p>
+      <a class="btn-outline-light" href="#contact">Find us in Maitland</a>
+    </div>
+  </section>
+
+  <!-- ── Services ──────────────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag" style="justify-content:center">What we do</span>
+        <h2>Our <span>services</span></h2>
+      </div>
+      <div class="services-grid">
+        <div class="svc reveal">
+          <span class="svc-num">01</span>
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
+          <div class="svc-name">Cuts &amp; Style</div>
+          <div class="svc-price">From ZAR 250</div>
+          <p class="svc-desc">Precision cuts and signature blowdries tailored to your face shape and lifestyle.</p>
+          <span class="svc-link" data-service="Cut & Style" id="bookCut">Book now →</span>
+        </div>
+        <div class="svc reveal">
+          <span class="svc-num">02</span>
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <div class="svc-name">Colour</div>
+          <div class="svc-price">From ZAR 500</div>
+          <p class="svc-desc">Root touch-ups, premium colour, blonding and highlights — your shade, done right.</p>
+          <span class="svc-link" data-service="Colour" id="bookColour">Book now →</span>
+        </div>
+        <div class="svc reveal">
+          <span class="svc-num">03</span>
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v1m0 16v1M4.22 4.22l.7.7m12.16 12.16.7.7M3 12h1m16 0h1M4.92 19.07l.7-.7M18.36 5.64l.7-.7"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+          <div class="svc-name">Treatments</div>
+          <div class="svc-price">From ZAR 580</div>
+          <p class="svc-desc">Botox, Keratin &amp; BG Keratin treatments to restore, strengthen and smooth.</p>
+          <span class="svc-link" data-service="Treatments" id="bookTreat">Book now →</span>
+        </div>
+        <div class="svc reveal">
+          <span class="svc-num">04</span>
+          <div class="svc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><path d="M6 5c2-1.5 4.5-2 6-2"/></svg>
+          </div>
+          <div class="svc-name">Brow &amp; Lash</div>
+          <div class="svc-price">From ZAR 120</div>
+          <p class="svc-desc">Velvet Wink brow shaping and lash services — the perfect finishing touch.</p>
+          <span class="svc-link" data-service="Brow & Lash" id="bookBrow">Book now →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery ───────────────────────────────────────────────── -->
+  <section id="gallery">
+    <div class="wrap" style="padding-block: clamp(48px,6vw,80px);">
+      <div class="sec-head reveal" style="margin-bottom:clamp(28px,4vw,44px)">
+        <span class="tag" style="justify-content:center">Our work</span>
+        <h2>The <span>gallery</span></h2>
+      </div>
+    </div>
+    <div class="split">
+      <div class="split-item reveal left">
+        <img src="images/salon-1.jpg" alt="Salon atmosphere" loading="lazy"/>
+        <div class="split-caption">The studio</div>
+      </div>
+      <div class="split-item reveal up">
+        <img src="images/salon-2.jpg" alt="Colour work" loading="lazy"/>
+        <div class="split-caption">Colour</div>
+      </div>
+      <div class="split-item reveal right">
+        <img src="images/salon-4.jpg" alt="Finished look" loading="lazy"/>
+        <div class="split-caption">Styling</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Ticker 2 ──────────────────────────────────────────────── -->
+  <div class="ticker2 ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Woman-Owned</span>
+      <span class="ticker-item">Adults Only</span>
+      <span class="ticker-item">Parking Available</span>
+      <span class="ticker-item">11 Years Experience</span>
+      <span class="ticker-item">Est. 2018</span>
+      <span class="ticker-item">64 Services</span>
+      <span class="ticker-item">Tue – Sat</span>
+      <span class="ticker-item">Woman-Owned</span>
+      <span class="ticker-item">Adults Only</span>
+      <span class="ticker-item">Parking Available</span>
+      <span class="ticker-item">11 Years Experience</span>
+      <span class="ticker-item">Est. 2018</span>
+      <span class="ticker-item">64 Services</span>
+      <span class="ticker-item">Tue – Sat</span>
+    </div>
+  </div>
+
+  <!-- ── Reviews ───────────────────────────────────────────────── -->
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <span class="tag" style="justify-content:center">What clients say</span>
+        <h2>317+ five-star <span>reviews</span></h2>
+      </div>
+    </div>
+    <div class="carousel">
+      <div class="c-bg-quote" aria-hidden="true">"</div>
+      <div class="c-track" id="cTrack">
+        <div class="c-slide" role="group" aria-label="Review 1 of 4">
+          <p class="c-quote">I always leave feeling like a princess. The services are top quality and the atmosphere is so therapeutic and calm. I am always, always extremely happy with my treatments.</p>
+          <div class="c-line"></div>
+          <div class="c-author">Yumnah H.</div>
+          <div class="c-svc">Botox Treatment</div>
+        </div>
+        <div class="c-slide" role="group" aria-label="Review 2 of 4">
+          <p class="c-quote">Always the best time with Ayesha — she always provides excellent service. Hooked for life.</p>
+          <div class="c-line"></div>
+          <div class="c-author">Verified client</div>
+          <div class="c-svc">Multiple services · with Azra T.</div>
+        </div>
+        <div class="c-slide" role="group" aria-label="Review 3 of 4">
+          <p class="c-quote">Professional manner, attentive service and results that speak for themselves. My hair is super manageable and looking and feeling great.</p>
+          <div class="c-line"></div>
+          <div class="c-author">Nielfa F.</div>
+          <div class="c-svc">BG Keratin Treatment</div>
+        </div>
+        <div class="c-slide" role="group" aria-label="Review 4 of 4">
+          <p class="c-quote">These are two stellar ladies. They know what they're doing — quality products and great prices.</p>
+          <div class="c-line"></div>
+          <div class="c-author">Waseemah S.</div>
+          <div class="c-svc">Root Touch Up</div>
+        </div>
+      </div>
+    </div>
+    <div class="c-controls">
+      <button class="c-btn" id="cPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="c-dots">
+        <button class="c-dot on" data-i="0" aria-label="Review 1"></button>
+        <button class="c-dot" data-i="1" aria-label="Review 2"></button>
+        <button class="c-dot" data-i="2" aria-label="Review 3"></button>
+        <button class="c-dot" data-i="3" aria-label="Review 4"></button>
+      </div>
+      <button class="c-btn" id="cNext" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ── CTA band ──────────────────────────────────────────────── -->
+  <section class="cta-band" id="booking">
+    <div class="cta-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="tag" style="color:var(--gold)">Ready?</span>
+      <h2>Because you<br>deserve <strong>it.</strong></h2>
+      <p>Send an appointment request and our team will confirm your slot. We're open Tuesday to Saturday.</p>
+      <button class="btn-fill" id="ctaBook">Book your appointment</button>
+    </div>
+  </section>
+
+  <!-- ── Hours & contact ───────────────────────────────────────── -->
+  <section class="info" id="contact">
+    <div class="wrap">
+      <div class="info-grid">
+        <div class="reveal left">
+          <span class="tag">Hours</span>
+          <h3>Opening hours</h3>
+          <table class="hours-tbl" aria-label="Opening hours">
+            <tbody>
+              <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+              <tr><td>Tuesday</td><td>9:30 AM – 4:00 PM</td></tr>
+              <tr><td>Wednesday</td><td>9:30 AM – 4:00 PM</td></tr>
+              <tr><td>Thursday</td><td>9:30 AM – 4:00 PM</td></tr>
+              <tr><td>Friday</td><td>9:30 AM – 12:00 &amp; 1:45 – 4:00 PM</td></tr>
+              <tr><td>Saturday</td><td>9:30 AM – 3:00 PM</td></tr>
+              <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reveal right">
+          <span class="tag">Find us</span>
+          <h3>Get in touch</h3>
+          <div class="c-items">
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="c-text"><strong>Address</strong>5 4th Avenue, Maitland<br>Cape Town, Western Cape</div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="c-text"><strong>WhatsApp / Phone</strong>Send us a message to book or enquire</div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <div class="c-text"><strong>Instagram</strong>Follow us for hair inspo &amp; updates</div>
+            </div>
+            <div class="c-item">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+              </div>
+              <div class="c-text"><strong>Notes</strong>Adults only · Women only · Parking available · Woman-owned</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-row">
+      <span class="footer-logo">Another Lifestyles Studio</span>
+      <ul class="footer-links">
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2025 Another Lifestyles Studio, Maitland, Cape Town. All rights reserved.</p>
+  </footer>
+
+  <!-- ── Booking modal ─────────────────────────────────────────── -->
+  <div class="modal-bg" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <h2 id="modalTitle">Book your appointment</h2>
+          <p>Send a request and we'll confirm your slot.</p>
+        </div>
+        <button class="modal-x" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <form class="mform" id="bookForm">
+        <div>
+          <label for="mService">Service</label>
+          <select id="mService" required>
+            <option value="">Choose a service</option>
+            <option>Blowdry Bar — from ZAR 120</option>
+            <option>Precision Cut — ZAR 250</option>
+            <option>Cut &amp; Signature Blowdry — from ZAR 300</option>
+            <option>Root Touch Up — ZAR 500</option>
+            <option>Botox Treatment — from ZAR 580</option>
+            <option>Premium Colour</option>
+            <option>Half Head Highlights</option>
+            <option>BG Keratin Treatment</option>
+            <option>Velvet Wink Brow Services</option>
+            <option>Velvet Wink Lash Services</option>
+            <option>Consultation</option>
+          </select>
+        </div>
+        <div>
+          <label for="mStylist">Stylist preference</label>
+          <select id="mStylist">
+            <option>No preference</option>
+            <option>Ayesha Lee</option>
+            <option>Reyhana S.</option>
+            <option>Azra T.</option>
+          </select>
+        </div>
+        <div>
+          <label for="mDate">Preferred date</label>
+          <input type="date" id="mDate" required/>
+        </div>
+        <div>
+          <label for="mName">Your name</label>
+          <input type="text" id="mName" placeholder="Full name" autocomplete="name" required/>
+        </div>
+        <div>
+          <label for="mContact">Phone or email</label>
+          <input type="text" id="mContact" placeholder="How can we reach you?" autocomplete="email" required/>
+        </div>
+        <button type="submit" class="msub">Send appointment request →</button>
+        <div class="mnotice" id="mNotice" role="status"></div>
+      </form>
+      <p class="mprint">This is an appointment request, not a confirmed reservation. The studio will contact you to confirm.</p>
+    </div>
+  </div>
+
+  <script>
+    // ── Nav scroll ────────────────────────────────────────────
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), {passive:true});
+
+    // ── Hamburger ─────────────────────────────────────────────
+    const ham = document.getElementById('hamburger');
+    const mob = document.getElementById('mobMenu');
+    function toggleMob(open) {
+      ham.classList.toggle('open', open);
+      mob.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', open);
+      mob.setAttribute('aria-hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    ham.addEventListener('click', () => toggleMob(!mob.classList.contains('open')));
+    mob.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => toggleMob(false)));
+
+    // ── Modal ─────────────────────────────────────────────────
+    const modal  = document.getElementById('bookModal');
+    const mSvc   = document.getElementById('mService');
+    function openModal(svc) {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (svc) {
+        const opt = [...mSvc.options].find(o => o.text.startsWith(svc));
+        if (opt) mSvc.value = opt.value;
+      }
+      document.getElementById('mNotice').classList.remove('show');
+    }
+    function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    ['navBook','heroBook','ctaBook','mobBook'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', e => { e.preventDefault(); openModal(); });
+    });
+    ['bookCut','bookColour','bookTreat','bookBrow'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => openModal(el.dataset.service));
+    });
+
+    document.getElementById('mDate').min = new Date().toISOString().slice(0,10);
+
+    document.getElementById('bookForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const svc  = mSvc.value;
+      const date = new Date(document.getElementById('mDate').value + 'T12:00:00')
+                     .toLocaleDateString(undefined, {day:'numeric', month:'long', year:'numeric'});
+      const name = document.getElementById('mName').value;
+      const n = document.getElementById('mNotice');
+      n.textContent = `Thanks ${name}! Your request for ${svc} on ${date} has been prepared. We'll be in touch to confirm.`;
+      n.classList.add('show');
+      e.target.querySelectorAll('input,select,button[type=submit]').forEach(el => el.disabled = true);
+    });
+
+    // ── Carousel ──────────────────────────────────────────────
+    const track = document.getElementById('cTrack');
+    const dots  = document.querySelectorAll('.c-dot');
+    let cur = 0, timer;
+    function goTo(i) {
+      cur = (i + dots.length) % dots.length;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dots.forEach((d,j) => d.classList.toggle('on', j === cur));
+    }
+    document.getElementById('cPrev').addEventListener('click', () => { goTo(cur-1); reset(); });
+    document.getElementById('cNext').addEventListener('click', () => { goTo(cur+1); reset(); });
+    dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.i); reset(); }));
+    function reset() { clearInterval(timer); timer = setInterval(() => goTo(cur+1), 5500); }
+    reset();
+    let tx = 0;
+    track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+    track.addEventListener('touchend',   e => {
+      const d = tx - e.changedTouches[0].clientX;
+      if (Math.abs(d) > 44) { goTo(d > 0 ? cur+1 : cur-1); reset(); }
+    });
+
+    // ── Scroll reveal ─────────────────────────────────────────
+    const revEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revEls.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
